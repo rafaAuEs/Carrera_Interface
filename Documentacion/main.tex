@@ -1,0 +1,92 @@
+\documentclass{article}
+
+\usepackage[spanish]{babel}
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\title{Simulación de Carrera}
+\author{Rafael Núñez Pedrosa}
+
+\begin{document}
+\maketitle
+    
+\begin{abstract}
+Este documento sirve para documentar el código de simulación de una carrera de coches. Usa javafx para proporcionar una interface gráfica y hilos para la concurrencia. Tambien destaco el uso de Plataform.runLater para actualizar la interface de hilos y synchronized para la sincronización.
+\end{abstract}
+
+\section{Coche.java}
+La clase Coche representa a cada competidor de la carrera.
+Implementa la interfaz Runnable, lo que permite que cada coche se ejecute en un hilo independiente, simulando así la concurrencia real.
+\subsection{logica}
+\begin{itemize}
+    \item Avanzar una distancia aleatoria en cada iteración.
+    \item Simular velocidades diferentes con pausas aleatorias (Thread.sleep()).
+    \item Actualizar la interfaz gráfica mediante Platform.runLater(), requisito obligatorio en JavaFX para evitar conflictos entre hilos.
+    \item Notificar al controlador cuando llega a la meta usando controller.anunciarFinalizador().
+\end{itemize}
+
+\subsection{Atributos}
+
+\begin{itemize}
+    \item nombre: identifica al coche.
+    \item distanciaTotal: distancia que debe recorrer.
+    \item distanciaRecorrida: progreso acumulado.
+    \item progressBar: barra visual que muestra el avance.
+    \item distanciaLabel: texto que indica cuántas unidades ha recorrido.
+    \item controller: referencia para informar al finalizar.
+\end{itemize}
+
+\subsection{Método run()}
+
+\begin{itemize}
+    \item Avance aleatorio entre 1 y 10 unidades.
+    \item Actualización de la GUI con Platform.runLater():
+    \item Pausa aleatoria simulada con Thread.sleep().
+    \item Cuando distanciaRecorrida es mayor o igual a distanciaTotal, avisa al controlador y termina.
+\end{itemize}
+
+\section{HelloController.java}
+    \subsection{metodo iniciarCarrera()}
+
+\begin{itemize}
+    \item Cuando el usuario pulsa el botón Iniciar, este método:
+    \item Deshabilita el botón para evitar múltiples inicios.
+    \item Reinicia el estado de carrera.
+    \item Crea tres objetos Coche, cada uno con:
+    \item Barra de progreso propia.
+    \item Etiqueta de distancia.
+    \item Referencia al controlador.
+    \item Lanza cada coche en un hilo distinto mediante: new Thread(cocheX).start();
+\end{itemize}
+
+\subsection{método anunciarFinalizador()}
+\begin{itemize}
+    \item Cuando un coche termina su recorrido, llama a este método.
+    \item El primer coche que entra establece la variable ganador.
+\end{itemize}
+
+\subsection{Actualizar la interfaz gráfica desde hilos secundarios}
+JavaFX no permite modificar la GUI desde hilos externos. Por eso usamos Platform.runLater() para programar actualizaciones en el hilo principal de JavaFX.
+
+\section{hello-view.fxml}
+incluye:
+\begin{itemize}
+    \item Tres barras de progreso (ProgressBar) una para cada coche.
+    \item Tres etiquetas (Label) para mostrar la distancia recorrida por cada coche.
+    \item Un botón (Button) para iniciar la carrera.
+    \item Una etiqueta (Label) para mostrar el estado de la carrera y el ganador.
+\end{itemize}
+
+\section{Ciclo general de ejecución}
+\begin{itemize}
+    \item Usuario pulsa Iniciar.
+    \item Controlador crea y lanza hilos para cada coche.
+    \item Los coches avanzan en paralelo, actualizando la interfaz gráfica.
+    \item El primer coche que llega a la meta es declarado ganador.
+    \item Se actualiza la interfaz para mostrar el resultado y se habilita el botón para reiniciar.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" spacing="20.0"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.carrera_con_javafx.HelloController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <Label text="Simulación de Carrera Concurrente">
+        <font>
+            <Font size="20.0" />
+        </font>
+    </Label>
+
+    <Button fx:id="startButton" onAction="#iniciarCarrera" text="¡INICIAR CARRERA!" prefWidth="250" />
+
+    <GridPane alignment="CENTER" hgap="10.0" vgap="15.0">
+        <Label text="Coche" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-font-weight: bold;" />
+        <Label text="Pista (Progreso)" GridPane.columnIndex="1" GridPane.rowIndex="0" style="-fx-font-weight: bold;" />
+        <Label text="Distancia (m)" GridPane.columnIndex="2" GridPane.rowIndex="0" style="-fx-font-weight: bold;" />
+
+        <Label text="⚡ Rayo McQueen" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <ProgressBar fx:id="coche1Progress" prefWidth="400.0" progress="0.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <Label fx:id="coche1DistanciaLabel" text="0 / 100" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+
+        <Label text="💚 Chick Hicks" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <ProgressBar fx:id="coche2Progress" prefWidth="400.0" progress="0.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+        <Label fx:id="coche2DistanciaLabel" text="0 / 100" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+
+        <Label text="💙 El Rey" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <ProgressBar fx:id="coche3Progress" prefWidth="400.0" progress="0.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+        <Label fx:id="coche3DistanciaLabel" text="0 / 100" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+
+    </GridPane>
+
+    <Label fx:id="estadoCarreraLabel" text="Carrera lista para empezar" style="-fx-font-weight: bold;" />
+
+</VBox>
